@@ -1,0 +1,55 @@
+{
+  "disease": "T-Cell Lymphomas",
+  "diseaseZh": "T 细胞淋巴瘤",
+  "source": "ClinicalTrials.gov API v2",
+  "snapshotDate": "2026-11-24",
+  "retrievedAt": "2026-11-24T07:40:11.512Z",
+  "recordCount": 326,
+  "dbCount": 326,
+  "sourceStatusRows": 5,
+  "queries": [
+    {
+      "query": "T-Cell Lymphoma",
+      "source_id": "ctgov-tcl",
+      "state": "ok",
+      "total_count": 3031,
+      "fetched_count": 100
+    },
+    {
+      "query": "Peripheral T-Cell Lymphoma",
+      "source_id": "ctgov-ptcl",
+      "state": "ok",
+      "total_count": 1267,
+      "fetched_count": 100
+    },
+    {
+      "query": "Extranodal NK/T-Cell Lymphoma",
+      "source_id": "ctgov-enktl",
+      "state": "ok",
+      "total_count": 302,
+      "fetched_count": 100
+    },
+    {
+      "query": "Anaplastic Large Cell Lymphoma",
+      "source_id": "ctgov-alcl",
+      "state": "ok",
+      "total_count": 454,
+      "fetched_count": 100
+    },
+    {
+      "query": "Angioimmunoblastic T-Cell Lymphoma",
+      "source_id": "ctgov-aitl",
+      "state": "ok",
+      "total_count": 287,
+      "fetched_count": 100
+    }
+  ],
+  "files": {
+    "trials.jsonl": {
+      "sha256": "58cbf81bb2ecf30a1703a0be70e1754b5293e29daf8033896a6c7ebd02698758"
+    },
+    "trials.sqlite": {
+      "sha256": "04d5ddeccf2fdd94941fbdbef3ea4fdd8b18d0527baaa73eeb26a8a09c649710"
+    }
+  }
+}
