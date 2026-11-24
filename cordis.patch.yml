@@ -1,0 +1,5 @@
+- insert:
+    - id: tcell-main
+      name: "@xyb-community/t-cell-lymphoma-workbench"
+      config:
+        root: !!js dshHomePath('tcell')

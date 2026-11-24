@@ -1,0 +1,19 @@
+{
+  "packageName": "@xyb-community/t-cell-lymphoma-workbench",
+  "title": "小T宝 TCellPal · T 细胞淋巴瘤工作台",
+  "repository": "https://github.com/xyb-openharness-dsh-plugins/t-cell-lymphoma-workbench",
+  "description": "面向 T 细胞淋巴瘤（T-Cell Lymphomas · 小T宝 TCellPal · NCCN #13）患者与照护者的本机优先工作台：PTCL-NOS/AITL/ALCL/ENKTL 亚型与 CD30/ALK/EBER 免疫表型、血浆 EBV-DNA 与 HLH 预警（铁蛋白/LDH）、EBV-DNA/LDH/铁蛋白/SUVmax/ANC/PLT/ALT/神经黏膜自评 4 组 8 项指标与一图秀、BV+CHP/P-GEMOX/西达本胺/ASCT 治疗历程与私密三出口隔离",
+  "slug": "t-cell-lymphoma-workbench",
+  "layoutMode": "business-first",
+  "businessWidth": 0.65,
+  "targetUsers": "T 细胞淋巴瘤（PTCL/ENKTL/AITL/ALCL 等）患者本人与授权家属照护者；覆盖初诊、含培门冬酶/BV+CHP/西达本胺系统治疗、巩固移植与 EBV/HLH 随访全程",
+  "scenario": "患者整理血浆 EBV-DNA 拷贝数、铁蛋白与 LDH、PET-CT SUVmax、血象肝功、周围神经与黏膜炎自评、化疗/放疗/靶向表观遗传与移植节点，检索临床试验并准备复诊问题",
+  "coreFlow": [
+    "选择本地资料目录并登记 EBV-DNA/铁蛋白/LDH/血象肝功、PET-CT 与病理分子报告",
+    "核对指标与医生确认分期（Lugano/IPI/PIT/PINK-E），形成多指标归一化一图秀",
+    "录入并回顾 BV+CHP/P-GEMOX/西达本胺/放疗/移植等治疗事件",
+    "检索 T 细胞淋巴瘤临床试验（三要素+评分方块，排除健康人群/预防性疫苗）",
+    "准备复诊问题清单并严格隔离私密感受记录"
+  ],
+  "completion": "完整 9 大一级菜单与 26 条叶子路由、4 组 8 项 194px 3D 翻转指标卡、病情一图秀、创建治疗按钮与 SQLite 持久化、临床三要素与评分方块，通过全部门禁、浏览器探针与 DSH Desktop 装机验证"
+}
