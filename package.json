@@ -1,6 +1,6 @@
 {
   "name": "@xyb-community/t-cell-lymphoma-workbench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "面向 T 细胞淋巴瘤（T-Cell Lymphomas · 小T宝 TCellPal · NCCN #13）患者与照护者的本机优先工作台：PTCL-NOS/AITL/ALCL/ENKTL 亚型与 CD30/ALK/EBER 免疫表型、血浆 EBV-DNA 与 HLH 预警（铁蛋白/LDH）、EBV-DNA/LDH/铁蛋白/SUVmax/ANC/PLT/ALT/神经黏膜自评 4 组 8 项指标与一图秀、BV+CHP/P-GEMOX/西达本胺/ASCT 治疗历程与私密三出口隔离",
   "private": true,
   "type": "module",
@@ -35,7 +35,7 @@
     "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 test/*.test.mjs",
     "build:public": "node scripts/migrate-public.mjs",
     "build:version": "node scripts/build-version.mjs",
-    "build": "node scripts/build-client.mjs && node scripts/migrate-public.mjs",
+    "build": "node scripts/build-version.mjs && node scripts/build-client.mjs && node scripts/migrate-public.mjs",
     "audit": "node scripts/check-conformance.mjs .",
     "release:check": "npm run check && npm run test && npm run audit",
     "pack:check": "npm pack --dry-run",

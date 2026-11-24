@@ -471,7 +471,7 @@
     var tMax = Date.parse(allDates[allDates.length - 1] + 'T00:00:00')
     var tSpan = Math.max(86400000, tMax - tMin)
     var W = 820, H = 310
-    var padL = 46, padR = 24, padT = 62, padB = 34
+    var padL = 46, padR = 58, padT = 64, padB = 34
     var plotW = W - padL - padR
     var plotH = H - padT - padB
 
@@ -528,11 +528,32 @@
         var r = def.chartMode === 'discrete_node' ? 6 : 4.5
         return '<circle class="chart-dot" cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="' + r + '" fill="' + esc(def.color) + '" stroke="#fff" stroke-width="1.5" data-pin-metric="' + esc(def.key) + '" data-pin-idx="' + idx + '"><title>' + esc(def.shortTitle + ' ' + pt.row.date + ': ' + pt.row.value + ' ' + def.unit) + '</title></circle>'
       }).join('')
-      return '<g data-series="' + esc(def.key) + '">' + pathEl + dotsEl + '</g>'
+      var lastPt = pts[pts.length - 1]
+      var endLbl = lastPt ? '<text x="' + (lastPt.x + 8).toFixed(1) + '" y="' + (lastPt.y + 3.5).toFixed(1) + '" font-size="11" font-weight="600" fill="' + esc(def.color) + '">' + esc(fmtNum(lastPt.row.value, def.decimals)) + '</text>' : ''
+      return '<g data-series="' + esc(def.key) + '">' + pathEl + dotsEl + endLbl + '</g>'
     }).join('')
 
-    var axisHtml = '<text x="' + padL + '" y="' + (H - 10) + '" font-size="11" fill="#5e6f6c">' + esc(allDates[0]) + '</text>' +
-      '<text x="' + (W - padR) + '" y="' + (H - 10) + '" font-size="11" fill="#5e6f6c" text-anchor="end">' + esc(allDates[allDates.length - 1]) + '</text>'
+    var tickFracs = [0, 0.25, 0.5, 0.75, 1]
+    var axisHtml = tickFracs.map(function (f, i) {
+      var ts = new Date(tMin + f * tSpan)
+      var lbl = ts.getFullYear() + '.' + String(ts.getMonth() + 1).padStart(2, '0')
+      var x = padL + f * plotW
+      var anchor = i === 0 ? 'start' : (i === tickFracs.length - 1 ? 'end' : 'middle')
+      return '<text x="' + x.toFixed(1) + '" y="' + (H - 10) + '" font-size="10.5" fill="#7f6b78" text-anchor="' + anchor + '">' + esc(lbl) + '</text>'
+    }).join('')
+    var legendHtml = '<div class="chart-legend">' + series.map(function (s) {
+      var d = s.def, rs = s.rows
+      if (!rs.length) return '<span><i style="background:' + esc(d.color) + '"></i><b>' + esc(d.shortTitle) + '</b><em>暂无记录</em></span>'
+      var vs = rs.map(function (r) { return Number(r.value) })
+      var last = rs[rs.length - 1]
+      var lo = fmtNum(Math.min.apply(null, vs), d.decimals), hi = fmtNum(Math.max.apply(null, vs), d.decimals)
+      return '<span><i style="background:' + esc(d.color) + '"></i><b>' + esc(d.shortTitle) + ' ' + esc(fmtNum(last.value, d.decimals)) + ' ' + esc(d.unit) + '</b><em>全期 ' + esc(lo) + '–' + esc(hi) + '（' + rs.length + '点' + (d.chartMode === 'discrete_node' ? ' · 离散不连线' : '') + '）</em></span>'
+    }).join('') + '</div>'
+    var swimLegendHtml = (state.showEpisodes && (prof.treatments || []).length)
+      ? '<div class="swim-legend">' + (prof.treatments || []).map(function (t) {
+          var color = (t.courseKind === 'art' || t.courseKind === 'pd1' || t.courseKind === 'targeted') ? '#2d7d6b' : (t.courseKind === 'chemo' ? '#7c2d5e' : '#b36b12')
+          return '<span><i style="background:' + color + '"></i>' + esc(t.title) + '（' + esc(t.startDate || '') + (t.endDate ? ' 至 ' + esc(t.endDate) : '') + '）</span>'
+        }).join('') + '</div>' : ''
 
     var checks = defs.map(function (d) {
       var checked = state.sel.indexOf(d.key) >= 0
@@ -561,10 +582,13 @@
         '<label class="chk-pill' + (state.showEpisodes ? ' on' : '') + '"><input type="checkbox" id="toggle-episodes"' + (state.showEpisodes ? ' checked' : '') + '><span>显示治疗泳道</span></label>' +
       '</div></div>' +
       '<div class="metric-picker">' + checks + '</div>' +
+      legendHtml +
       '<div class="chart-wrap"><svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="T 细胞淋巴瘤多指标一图秀">' +
         swimHtml + gridHtml + curvesHtml + axisHtml +
       '</svg></div>' +
+      '<p class="chart-note">↑ 每条数值线按该指标全期范围独立归一化（0–100%），不代表不同指标数值可比；点击圆点可固定查看来源</p>' +
       pinBox +
+      swimLegendHtml +
     '</section>'
   }
 
